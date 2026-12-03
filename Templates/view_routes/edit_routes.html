@@ -1,0 +1,88 @@
+{% extends 'adminpage/admin_layout.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="card-title">Edit Route</h4>
+
+                <form method="POST"
+                      action="{% url 'update_route' r.route_id %}">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label>Route Name</label>
+                        <input type="text"
+                               name="rname"
+                               class="form-control"
+                               value="{{ r.route_name }}"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Source</label>
+                        <input type="text"
+                               name="source"
+                               class="form-control"
+                               value="{{ r.source }}"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <input type="text"
+                               name="destination"
+                               class="form-control"
+                               value="{{ r.destination }}"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+
+                        <select name="status"
+                                class="form-control" required>
+
+                            <option value="Active"
+                            {% if r.status == 'Active' %}
+                            selected
+                            {% endif %}>
+                                Active
+                            </option>
+
+                            <option value="Inactive"
+                            {% if r.status == 'Inactive' %}
+                            selected
+                            {% endif %}>
+                                Inactive
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Update
+                    </button>
+
+                    <a href="{% url 'view_routes' %}"
+                       class="btn btn-light">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

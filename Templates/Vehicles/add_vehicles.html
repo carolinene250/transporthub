@@ -1,0 +1,87 @@
+{% extends 'adminpage/admin_layout.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="card-title">Add Vehicle</h4>
+
+                <p class="card-description">
+                    Enter the vehicle details
+                </p>
+
+                <form method="POST" action="{% url 'save_vehicle' %}">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label>Vehicle Number</label>
+                        <input type="text"
+                               class="form-control"
+                               name="vnumber"
+                               placeholder="Enter vehicle number"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vehicle Type</label>
+                        <select class="form-control"
+                                name="vtype" required>
+
+                            <option value="">Select Vehicle Type</option>
+                            <option value="Bus">Bus</option>
+                            <option value="Mini Bus">Mini Bus</option>
+                            <option value="Electric Bus">Electric Bus</option>
+                            <option value="Van">Van</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Seating Capacity</label>
+                        <input type="number"
+                               class="form-control"
+                               name="capacity"
+                               placeholder="Enter seating capacity"
+                               min="1"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Availability</label>
+                        <select class="form-control"
+                                name="availability" required>
+
+                            <option value="">Select Availability</option>
+                            <option value="Available">Available</option>
+                            <option value="Unavailable">Unavailable</option>
+                            <option value="Under Maintenance">
+                                Under Maintenance
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            style="background-color:#b66dff; border:none;">
+                        Submit
+                    </button>
+
+                    <a href="{% url 'view_vehicles' %}"
+                       class="btn btn-light">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

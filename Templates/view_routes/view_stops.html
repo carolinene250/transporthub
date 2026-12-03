@@ -1,0 +1,64 @@
+{% extends 'adminpage/admin_layout.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="card-title">View Route Stops</h4>
+
+                <a href="{% url 'add_route_stop' route.route_id %}"
+                   class="btn btn-primary"
+                   style="float:right;
+                          background-color:#b66dff;
+                          border:none;
+                          padding:15px 40px;">
+                    Add Stop
+                </a>
+
+                <h5>Route Name: {{ route.route_name }}</h5>
+
+                <p>
+                    {{ route.source }} to {{ route.destination }}
+                </p>
+
+                <div class="table-responsive" style="clear:both;">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                           
+                            <th>Stop Name</th>
+                            <th>Stop Order</th>
+                        </tr>
+
+                        {% for s in slist %}
+
+                        <tr>
+                           
+                            <td>{{ s.stop_name }}</td>
+                            <td>{{ s.stop_order }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </table>
+
+                </div>
+
+                <br>
+
+                <a href="{% url 'view_routes' %}"
+                   class="btn btn-primary">
+                    Back
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

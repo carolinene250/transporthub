@@ -1,0 +1,76 @@
+{% extends 'adminpage/admin_layout.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="card-title">Add Route</h4>
+
+                <form method="POST" action="{% url 'save_route' %}">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label>Route Name</label>
+                        <input type="text"
+                               class="form-control"
+                               name="rname"
+                               placeholder="Enter route name"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Source</label>
+                        <input type="text"
+                               class="form-control"
+                               name="source"
+                               placeholder="Enter starting location"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <input type="text"
+                               class="form-control"
+                               name="destination"
+                               placeholder="Enter destination"
+                               maxlength="150"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select class="form-control"
+                                name="status" required>
+
+                            <option value="">Select Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Submit
+                    </button>
+
+                    <a href="{% url 'view_routes' %}"
+                       class="btn btn-light">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

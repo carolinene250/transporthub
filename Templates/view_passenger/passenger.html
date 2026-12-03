@@ -1,0 +1,46 @@
+{% extends 'adminpage/admin_layout.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="card-title">View Registered Passengers</h4>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Sl.No</th>
+                                <th>Email ID</th>
+                                <th>Phone Number</th>
+                                <th>Gender</th>
+                                <th>Travel Preference</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for s in rlist %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ s.email_id }}</td>
+                                <td>{{ s.phone }}</td>
+                                <td>{{ s.gender }}</td>
+                                <td>{{ s.travel_preference }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
