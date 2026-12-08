@@ -223,3 +223,14 @@ def save_route_stop(request, route_id):
         )
 
     return redirect('view_route_stops', route_id=route_id)
+
+def view_schedules(request):
+
+    if not request.session.get('username'):
+        return redirect('loginpage')
+
+    slist = models.Schedules.objects.all()
+
+    return render(request, 'schedules/view_schedules.html',
+                  {'slist': slist})
+
