@@ -20,4 +20,8 @@ urlpatterns = [
     path('add_route_stop/<int:route_id>/', views.add_route_stop, name='add_route_stop'),
     path('save_route_stop/<int:route_id>/', views.save_route_stop, name='save_route_stop'),
     path('view_schedules/', views.view_schedules, name='view_schedules'),
+    path('add_schedule/', views.add_schedule, name='add_schedule'),
+    path('save_schedule/', views.save_schedule, name='save_schedule'),
+
+    
 ]

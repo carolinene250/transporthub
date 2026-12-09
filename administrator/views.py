@@ -234,3 +234,30 @@ def view_schedules(request):
     return render(request, 'schedules/view_schedules.html',
                   {'slist': slist})
 
+def add_schedule(request):
+    rlist = models.Routes.objects.all()
+    vlist = models.Vehicles.objects.all()
+
+    return render(request, 'schedules/add_schedules.html',
+                  {'rlist': rlist, 'vlist': vlist})
+
+def save_schedule(request):
+    if request.method == "POST":
+
+        vehicle_id = request.POST['vehicle_id']
+        manager_id = request.POST['manager_id']
+        departure_time = request.POST['departure_time']
+        arrival_time = request.POST['arrival_time']
+        operating_day = request.POST['operating_day']
+
+        models.Schedules.objects.create(
+            vehicle_id=vehicle_id,
+            manager_id=manager_id,
+            departure_time=departure_time,
+            arrival_time=arrival_time,
+            operating_day=operating_day
+        )
+
+        return redirect('view_schedules')
+
+    return redirect('add_schedule')

@@ -1,0 +1,94 @@
+{% extends 'adminpage/admin_layout.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="card-title">Add Schedule</h4>
+
+                <form method="POST" action="{% url 'save_schedule' %}">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label>Vehicle Number</label>
+
+                        <select name="vehicle_id" class="form-control" required>
+                            <option value="">Select Vehicle</option>
+
+                            {% for v in vlist %}
+                            <option value="{{ v.vehicle_id }}">
+                                {{ v.vehicle_number }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Manager ID</label>
+
+                        <input type="number"
+                               name="manager_id"
+                               class="form-control"
+                               min="1"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Departure Time</label>
+
+                        <input type="time"
+                               name="departure_time"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Arrival Time</label>
+
+                        <input type="time"
+                               name="arrival_time"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Operating Day</label>
+
+                        <select name="operating_day"
+                                class="form-control" required>
+
+                            <option value="">Select Day</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                            <option value="Daily">Daily</option>
+
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Submit
+                    </button>
+
+                    <a href="{% url 'view_schedules' %}"
+                       class="btn btn-light">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
