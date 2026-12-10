@@ -261,3 +261,33 @@ def save_schedule(request):
         return redirect('view_schedules')
 
     return redirect('add_schedule')
+
+
+def view_bookings(request):
+    blist = models.TicketBooking.objects.all().order_by('-booking_id')
+
+    return render(request, 'booking/view_booking.html',
+                  {'blist': blist})
+
+
+def cancel_booking(request, id):
+    if request.method == "POST":
+        try:
+            booking = models.TicketBooking.objects.get(booking_id=id)
+
+            if booking.booking_status != 'Cancelled':
+                booking.booking_status = 'Cancelled'
+                booking.save()
+
+        except models.TicketBooking.DoesNotExist:
+            pass
+
+    return redirect('view_bookings')
+
+
+def view_feedback(request):
+    flist = models.Feedback.objects.all().order_by('-feedback_id')
+
+    return render(request, 'feedback/view_feedback.html',
+                  {'flist': flist})
+

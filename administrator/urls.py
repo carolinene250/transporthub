@@ -22,6 +22,9 @@ urlpatterns = [
     path('view_schedules/', views.view_schedules, name='view_schedules'),
     path('add_schedule/', views.add_schedule, name='add_schedule'),
     path('save_schedule/', views.save_schedule, name='save_schedule'),
+    path('view_bookings/', views.view_bookings, name='view_bookings'),
+    path('cancel_booking/<int:id>/', views.cancel_booking, name='cancel_booking'),
+    path('view_feedback/', views.view_feedback, name='view_feedback'),
 
     
 ]

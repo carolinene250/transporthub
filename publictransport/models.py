@@ -40,6 +40,7 @@ class PassengerProfile(models.Model):
     phone = models.CharField(max_length=20)
     gender = models.CharField(max_length=20)
     travel_preference = models.TextField()
+    name = models.CharField(max_length=100, blank=True, null=True)
 
     class Meta:
         managed = False

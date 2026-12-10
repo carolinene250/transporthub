@@ -1,0 +1,114 @@
+
+{% extends 'adminpage/admin_layout.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="card-title">View All Bookings</h4>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Passenger ID</th>
+                                <th>Route ID</th>
+                                <th>Schedule ID</th>
+                                <th>Booking Date</th>
+                                <th>Travel Date</th>
+                                <th>No. of Tickets</th>
+                                <th>Total Amount</th>
+                                <th>Booking Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for b in blist %}
+
+                            <tr>
+                                <td>{{ b.booking_id }}</td>
+
+                                <td>{{ b.passenger_id }}</td>
+
+                                <td>{{ b.route_id }}</td>
+
+                                <td>{{ b.schedule_id }}</td>
+
+                                <td>{{ b.booking_date }}</td>
+
+                                <td>{{ b.travel_date }}</td>
+
+                                <td>{{ b.number_of_ticket }}</td>
+
+                                <td>₹{{ b.total_amount }}</td>
+
+                                <td>
+                                    {% if b.booking_status == 'Cancelled' %}
+                                        <span class="badge badge-danger">
+                                            Cancelled
+                                        </span>
+                                    {% else %}
+                                        <span class="badge badge-success">
+                                            {{ b.booking_status }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if b.booking_status != 'Cancelled' %}
+
+                                    <form method="POST"
+                                          action="{% url 'cancel_booking' b.booking_id %}"
+                                          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="btn btn-warning btn-sm">
+                                            Cancel
+                                        </button>
+
+                                    </form>
+
+                                    {% else %}
+
+                                    <span class="text-danger">
+                                        Already Cancelled
+                                    </span>
+
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="10" class="text-center">
+                                    No Bookings Available
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
