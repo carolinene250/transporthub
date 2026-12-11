@@ -1,0 +1,53 @@
+
+
+{% extends 'passengerpage/passenger_layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>My Account</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name</label>
+        <input type="text" name="name"
+               class="form-control"
+               value="{{ passenger.name }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email"
+               class="form-control"
+               value="{{ passenger.email_id }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone"
+               class="form-control"
+               value="{{ passenger.phone }}" required>
+
+        <label>Gender</label>
+        <input type="text" name="gender"
+               class="form-control"
+               value="{{ passenger.gender }}" required>
+
+        <label>Travel Preference</label>
+        <input type="text" name="travel_preference"
+               class="form-control"
+               value="{{ passenger.travel_preference }}" required>
+
+        <button type="submit" class="btn btn-primary mt-3">
+            Update Account
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

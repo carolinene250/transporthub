@@ -10,6 +10,7 @@ def homepage(request):
 def loginpage(request):
     return render(request, 'loginpage/index.html')
 
+
 def checklogin(request):
 
     if request.method == "POST":
@@ -22,14 +23,23 @@ def checklogin(request):
 
             if check_password(password, udata.password):
 
-                if udata.user_type == 'admin':
+                if udata.status.lower() != 'active':
+                    messages.error(request, "Your account is inactive.")
+                    return redirect('loginpage')
 
-                    request.session['username'] = username
+                request.session['username'] = username
+                request.session['usertype'] = udata.user_type.lower()
+
+                if udata.user_type.lower() == 'admin':
 
                     return redirect('/administrator/dashboard/')
 
+                elif udata.user_type.lower() == 'passenger':
+
+                    return redirect('/passenger/dashboard/')
+
                 else:
-                    messages.error(request, "Access denied")
+                    messages.error(request, "Invalid user type")
 
             else:
                 messages.error(request, "Invalid password")
@@ -38,6 +48,7 @@ def checklogin(request):
             messages.error(request, "Invalid email")
 
     return redirect('loginpage')
+
 
 
 def registration(request):

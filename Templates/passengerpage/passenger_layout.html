@@ -40,7 +40,7 @@
           <i class="typcn typcn-user"  style="font-size: 32px; color: #8050B9; margin-right: 10px;">
          </i>
 
-        <span class="nav-profile-name">Diya Prakash</span>
+        <span class="nav-profile-name">PASSENGERS</span>
 
          </a>
             <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
@@ -79,14 +79,16 @@
                   
                 </div>
               </a>
-              <a class="dropdown-item preview-item">
-               
-                <div class="preview-item-content flex-grow">
-                  <h6 class="preview-subject ellipsis font-weight-normal">Account Manage
-                  </h6>
-                  
-                </div>
-              </a>
+            <a class="dropdown-item preview-item"
+               href="{% url 'account_manage' %}">
+
+             <div class="preview-item-content flex-grow">
+               <h6 class="preview-subject ellipsis font-weight-normal">
+                    Account Manage
+               </h6>
+             </div>
+
+            </a>
               <a class="dropdown-item preview-item">
                 
                 <div class="preview-item-content flex-grow">
@@ -328,8 +330,8 @@
         </li>
 
         <li class="nav-item">
-            <a class="nav-link" href="{% url 'view_passengers' %}">
-                <span class="menu-title">View Passengers</span>
+            <a class="nav-link" href="{% url 'view' %}">
+                <span class="menu-title">View Account</span>
             </a>
         </li>
 
