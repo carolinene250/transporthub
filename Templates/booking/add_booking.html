@@ -1,0 +1,68 @@
+
+{% extends 'passengerpage/passenger_layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Book Your Ticket</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group mb-3">
+            <label>Select Route</label>
+            <select name="route_id" class="form-control" required>
+                <option value="">Select Route</option>
+                {% for route in routes %}
+                    <option value="{{ route.route_id }}">
+                        {{ route.route_name }} -
+                        {{ route.source }} to {{ route.destination }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Select Schedule</label>
+            <select name="schedule_id" class="form-control" required>
+                <option value="">Select Schedule</option>
+                {% for schedule in schedules %}
+                    <option value="{{ schedule.schedule_id }}">
+                        Schedule {{ schedule.schedule_id }} -
+                        {{ schedule.departure_time }}
+                        to {{ schedule.arrival_time }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Travel Date</label>
+            <input type="date" name="travel_date"
+                   class="form-control" required>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Number of Tickets</label>
+            <input type="number" name="number_of_ticket"
+                   class="form-control" min="1" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Book Ticket
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+
+{% extends 'passengerpage/passenger_layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>My Account Details</h2>
+
+    <p><strong>Name:</strong> {{ passenger.name }}</p>
+
+    <p><strong>Email:</strong> {{ passenger.email_id }}</p>
+
+    <p><strong>Phone:</strong> {{ passenger.phone }}</p>
+
+    <p><strong>Gender:</strong> {{ passenger.gender }}</p>
+
+    <p><strong>Travel Preference:</strong>
+        {{ passenger.travel_preference }}
+    </p>
+
+</div>
+
+{% endblock %}

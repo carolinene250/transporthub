@@ -1,5 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from publictransport import models
+from django.contrib import messages
+from django.utils import timezone
+from django.db import transaction
 
 
 def dashboard(request):
@@ -106,4 +109,99 @@ def view(request):
         {'passenger': passenger}
     )
 
+def passenger_routes(request):
 
+    if 'username' not in request.session:
+        return redirect('loginpage')
+
+    if request.session.get('usertype') != 'passenger':
+        return redirect('loginpage')
+
+    routes = models.Routes.objects.all()
+
+    return render(
+        request,
+        'view_routes/passenger_routes.html',
+        {'routes': routes}
+    )
+
+def passenger_schedules(request):
+
+    if 'username' not in request.session:
+        return redirect('loginpage')
+
+    if request.session.get('usertype') != 'passenger':
+        return redirect('loginpage')
+
+    schedules = models.Schedules.objects.all()
+
+    return render(
+        request,
+        'schedules/passenger_schedules.html',
+        {'schedules': schedules}
+    )
+
+def add_booking(request):
+
+    if request.session.get('usertype') != 'passenger':
+        return redirect('loginpage')
+
+    passenger = models.PassengerProfile.objects.get(
+        email_id=request.session['username']
+    )
+
+    routes = models.Routes.objects.all()
+    schedules = models.Schedules.objects.all()
+
+    if request.method == "POST":
+
+        route_id = request.POST.get('route_id')
+        schedule_id = request.POST.get('schedule_id')
+        travel_date = request.POST.get('travel_date')
+        number_of_ticket = int(request.POST.get('number_of_ticket', 0))
+
+        if number_of_ticket <= 0:
+            messages.error(request, "Enter a valid number of tickets.")
+            return redirect('book_ticket')
+
+        route = models.Routes.objects.get(route_id=route_id)
+        ticket_price = route.ticket_price
+        total_amount = ticket_price * number_of_ticket
+        with transaction.atomic():
+
+            booking = models.TicketBooking.objects.create(
+                passenger_id=passenger.passenger_id,
+                route_id=route_id,
+                schedule_id=schedule_id,
+                booking_date=timezone.localdate(),
+                travel_date=travel_date,
+                number_of_ticket=number_of_ticket,
+                total_amount=total_amount,
+                booking_status='Booked'
+            )
+
+            for i in range(number_of_ticket):
+                models.Tickets.objects.create(
+                    booking_id=booking.booking_id,
+                    ticket_number=f"TKT{booking.booking_id}{i+1}",
+                    ticket_file='',
+                    issued=timezone.now()
+                )
+
+        messages.success(request, "Ticket booked successfully!")
+        return redirect('my_bookings')
+
+    return render(request, 'booking/add_booking.html', {
+        'routes': routes,
+        'schedules': schedules
+    })
+
+def my_bookings(request):
+
+    bookings = models.TicketBooking.objects.all().order_by('-booking_id')
+
+    print("TOTAL BOOKINGS:", bookings.count())
+
+    return render(request, 'booking/my_booking.html', {
+        'bookings': bookings
+    })

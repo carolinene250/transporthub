@@ -1,0 +1,64 @@
+
+{% extends 'passengerpage/passenger_layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="mb-4">View Schedules</h3>
+
+    <div class="card">
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Schedule ID</th>
+                            <th>Vehicle ID</th>
+                            <th>Manager ID</th>
+                            <th>Departure Time</th>
+                            <th>Arrival Time</th>
+                            <th>Operating Day</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for schedule in schedules %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ schedule.schedule_id }}</td>
+                            <td>{{ schedule.vehicle_id }}</td>
+                            <td>{{ schedule.manager_id }}</td>
+                            <td>{{ schedule.departure_time }}</td>
+                            <td>{{ schedule.arrival_time }}</td>
+                            <td>{{ schedule.operating_day }}</td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                No schedules available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

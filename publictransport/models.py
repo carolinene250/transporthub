@@ -80,6 +80,7 @@ class Routes(models.Model):
     source = models.CharField(max_length=150)
     destination = models.CharField(max_length=150)
     status = models.CharField(max_length=20)
+    ticket_price = models.DecimalField(max_digits=10, decimal_places=2,  default=0.00)
 
     class Meta:
         managed = False

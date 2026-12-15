@@ -1,0 +1,68 @@
+
+{% extends 'passengerpage/passenger_layout.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="mb-4">Available Routes</h3>
+
+    <div class="card">
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Route ID</th>
+                            <th>Route Name</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for route in routes %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ route.route_id }}</td>
+                            <td>{{ route.route_name }}</td>
+                            <td>{{ route.source }}</td>
+                            <td>{{ route.destination }}</td>
+                            <td>
+                                {% if route.status == 'Active' %}
+                                    <span class="badge badge-success">Active</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Inactive</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                No routes available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
