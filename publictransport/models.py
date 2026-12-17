@@ -36,7 +36,7 @@ class HistoricalDataUploads(models.Model):
 
 class PassengerProfile(models.Model):
     passenger_id = models.AutoField(primary_key=True)
-    email_id = models.CharField(max_length=20)
+    email_id = models.CharField(max_length=100)
     phone = models.CharField(max_length=20)
     gender = models.CharField(max_length=20)
     travel_preference = models.TextField()

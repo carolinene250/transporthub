@@ -13,11 +13,7 @@ def dashboard(request):
     if request.session.get('usertype') != 'passenger':
         return redirect('loginpage')
 
-    return render(request, 'passengerpage/passenger_layout.html')
-
-
-from django.contrib import messages
-from django.db import transaction
+    return render(request, 'passengerpage/dashboard.html')
 
 
 def account_manage(request):
@@ -46,8 +42,7 @@ def account_manage(request):
         if not all([name, email, phone, gender, preference]):
             messages.error(request, "Please fill all fields.")
 
-        elif len(email) > 20:
-            messages.error(request, "Email must not exceed 20 characters.")
+        
 
         elif models.PassengerProfile.objects.filter(
             email_id=email
@@ -90,6 +85,7 @@ def account_manage(request):
         {'passenger': passenger}
     )
 
+
 def view(request):
 
     if 'username' not in request.session:
@@ -98,16 +94,28 @@ def view(request):
     if request.session.get('usertype') != 'passenger':
         return redirect('loginpage')
 
-    passenger = get_object_or_404(
-        models.PassengerProfile,
-        email_id=request.session['username']
-    )
+    email = request.session.get('username')
 
-    return render(
-        request,
-        'passenger/view.html',
-        {'passenger': passenger}
-    )
+    print("SESSION EMAIL:", email)
+
+    print("ALL PASSENGER EMAILS:",
+          list(models.PassengerProfile.objects.values_list('email_id', flat=True)))
+
+    passenger = models.PassengerProfile.objects.filter(
+        email_id=email
+    ).first()
+
+    print("PASSENGER FOUND:", passenger)
+
+    if passenger is None:
+        return render(request, 'passenger/view.html', {
+            'passenger': None
+        })
+
+    return render(request, 'passenger/view.html', {
+        'passenger': passenger
+    })
+
 
 def passenger_routes(request):
 
@@ -198,9 +206,28 @@ def add_booking(request):
 
 def my_bookings(request):
 
-    bookings = models.TicketBooking.objects.all().order_by('-booking_id')
+    if request.session.get('usertype') != 'passenger':
+        return redirect('loginpage')
 
-    print("TOTAL BOOKINGS:", bookings.count())
+    email = request.session.get('username')
+
+    print("SESSION EMAIL:", email)
+
+    passenger = models.PassengerProfile.objects.get(
+        email_id=email
+    )
+
+    print("PASSENGER ID:", passenger.passenger_id)
+
+    bookings = models.TicketBooking.objects.filter(
+        passenger_id=passenger.passenger_id
+    ).order_by('-booking_id')
+
+    print("BOOKINGS FOUND:", bookings.count())
+
+    for booking in bookings:
+        print("BOOKING ID:", booking.booking_id,
+              "PASSENGER ID:", booking.passenger_id)
 
     return render(request, 'booking/my_booking.html', {
         'bookings': bookings

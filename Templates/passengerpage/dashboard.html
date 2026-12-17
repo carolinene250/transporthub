@@ -1,0 +1,53 @@
+
+{% extends 'passengerpage/passenger_layout.html' %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-md-12 grid-margin">
+        <h3>Welcome to Passenger Dashboard</h3>
+        <p>Manage your travel and bookings easily.</p>
+    </div>
+</div>
+
+<div class="row">
+
+    <div class="col-md-4 grid-margin">
+        <div class="card">
+            <div class="card-body">
+                <h4>View Account</h4>
+                <p>View your personal details.</p>
+                <a href="{% url 'view' %}" class="btn btn-primary">
+                    View Account
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 grid-margin">
+        <div class="card">
+            <div class="card-body">
+                <h4>View Routes</h4>
+                <p>Explore available routes.</p>
+                <a href="{% url 'passenger_routes' %}" class="btn btn-primary">
+                    View Routes
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 grid-margin">
+        <div class="card">
+            <div class="card-body">
+                <h4>Book Tickets</h4>
+                <p>Book tickets for your journey.</p>
+                <a href="{% url 'add_booking' %}" class="btn btn-primary">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

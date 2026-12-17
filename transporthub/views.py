@@ -11,12 +11,13 @@ def loginpage(request):
     return render(request, 'loginpage/index.html')
 
 
+
 def checklogin(request):
 
     if request.method == "POST":
 
-        username = request.POST.get('email')
-        password = request.POST.get('pass')
+        username = request.POST.get('email', '').strip()
+        password = request.POST.get('pass', '')
 
         try:
             udata = models.Users.objects.get(username=username)
@@ -27,15 +28,13 @@ def checklogin(request):
                     messages.error(request, "Your account is inactive.")
                     return redirect('loginpage')
 
-                request.session['username'] = username
+                request.session['username'] = udata.username
                 request.session['usertype'] = udata.user_type.lower()
 
                 if udata.user_type.lower() == 'admin':
-
                     return redirect('/administrator/dashboard/')
 
                 elif udata.user_type.lower() == 'passenger':
-
                     return redirect('/passenger/dashboard/')
 
                 else:
